@@ -225,6 +225,15 @@
       $$('[data-r="schweben"]').forEach(el => {
         gsap.to(el, { yPercent: -10, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: 1 } });
       });
+      let vorJahr = null;
+      $$('.station').forEach(st => {
+        const j = $('.jahr', st), bis = parseInt(j.textContent, 10), von = vorJahr ?? bis - 1; vorJahr = bis;
+        const tl = gsap.timeline({ scrollTrigger: { trigger: st, start: 'top 78%', once: true } });
+        const z = { v: von }; j.textContent = von;
+        tl.to(z, { v: bis, duration: 1.2, ease: 'power2.out', onUpdate: () => { j.textContent = Math.round(z.v); } })
+          .from($('.ort', st), { y: 14, opacity: 0, duration: .8, ease: 'expo.out' }, '-=.9')
+          .from($$('.bilder img', st), { y: 90, opacity: 0, rotate: (i) => [-14, 12, -9][i] || 0, duration: 1.3, ease: 'expo.out', stagger: .12, clearProps: 'transform,opacity' }, '-=1.1');
+      });
       const b = $('.buehne');
       if (b) {
         const tl = gsap.timeline({ delay: .15 });

@@ -443,7 +443,20 @@ h1,h2,h3{hyphens:manual}
 .station .bilder{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px}
 .station .bilder img{border-radius:14px;aspect-ratio:3/4;object-fit:cover;width:100%}
 .station blockquote{margin:10px 0 0;font:italic 400 1.35rem var(--serif);color:var(--akzent)}
-@media (max-width:860px){.station{grid-template-columns:1fr}.station .bilder{grid-template-columns:repeat(3,1fr)}}
+.station{position:relative;isolation:isolate}
+.station::before{content:attr(data-nr);position:absolute;z-index:-1;top:50%;transform:translateY(-50%);right:-.04em;font:500 clamp(9rem,17vw,17rem)/1 var(--serif);color:rgba(229,182,90,.12);pointer-events:none;letter-spacing:-.04em}
+.station .bilder img{border:5px solid #fffdf8;box-shadow:0 22px 44px -22px rgba(14,34,40,.55);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.station .bilder img:nth-child(1){transform:rotate(-3.2deg)}
+.station .bilder img:nth-child(2){transform:rotate(2.4deg) translateY(14px)}
+.station .bilder img:nth-child(3){transform:rotate(-1.4deg) translateY(-6px)}
+.station .bilder:hover img{transform:none}
+@media (min-width:861px){
+.station:nth-child(even){grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 150px}
+.station:nth-child(even)>div:first-child{order:3;text-align:right}
+.station:nth-child(even) .bilder{order:1}
+.station:nth-child(even)>div:nth-child(2){order:2}
+.station:nth-child(even)::before{right:auto;left:-.04em}}
+@media (max-width:860px){.station{grid-template-columns:1fr}.station .bilder{grid-template-columns:repeat(3,1fr)}.station::before{top:22px;transform:none;font-size:7.5rem}}
 
 /* Zeichen */
 .zeichen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:center}
@@ -563,6 +576,23 @@ h1,h2,h3{hyphens:manual}
 
 /* Fragen */
 .fragen{display:grid;gap:10px}
+.fragen-raster{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,5vw,90px);align-items:start}
+.fragen-seite{position:sticky;top:calc(var(--kopf) + 30px);display:grid;gap:22px}
+.fragen-seite .rundbild img{aspect-ratio:4/3;object-fit:cover;object-position:50% 12%;width:100%}
+.fragen-karte{display:grid;gap:8px;justify-items:start;padding:24px 26px;border-radius:22px;background:var(--nacht);color:#fcf7ef;box-shadow:0 30px 60px -34px rgba(14,34,40,.6)}
+.fragen-karte b{font:500 1.7rem var(--serif);color:#f7dc96}
+.fragen-karte .leise{color:rgba(252,247,239,.78)}
+.fragen-karte .knopf{margin-top:8px}
+.fragen{counter-reset:frage;display:grid;gap:12px}
+.fragen > details > summary{display:flex;align-items:baseline}
+.fragen > details > summary::before{flex:none;counter-increment:frage;content:counter(frage,decimal-leading-zero);display:inline-block;min-width:2.2em;font:italic 500 .8em var(--serif);color:var(--gold-tief,#b8862f)}
+.fragen details{transition:box-shadow .4s,border-color .4s}
+.fragen details[open]{box-shadow:0 26px 50px -30px rgba(14,34,40,.45);border-color:rgba(229,182,90,.7)}
+.fragen details::details-content{block-size:0;overflow:hidden;transition:block-size .45s ease,content-visibility .45s allow-discrete}
+.fragen details[open]::details-content{block-size:auto}
+@supports (interpolate-size:allow-keywords){:root{interpolate-size:allow-keywords}}
+@media (max-width:900px){.fragen-raster{grid-template-columns:1fr}.fragen-seite{position:static;order:2}.fragen-seite .rundbild{display:none}}
+@media (prefers-reduced-motion:reduce){.fragen details::details-content{transition:none}}
 .fragen details{border-radius:20px;background:#fff;border:1px solid rgba(28,86,96,.18);padding:0 26px}
 .fragen summary{list-style:none;cursor:pointer;padding:22px 40px 22px 0;font:500 clamp(1.4rem,1.8vw,1.85rem) var(--serif);position:relative}
 .fragen summary::-webkit-details-marker{display:none}
