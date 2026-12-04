@@ -493,9 +493,10 @@ h1,h2,h3{hyphens:manual}
 .filter button[aria-pressed=true]{background:var(--violett);color:#fff;border-color:transparent}
 .wand{columns:4 260px;column-gap:14px}
 .wand button{display:block;width:100%;margin:0 0 12px;padding:0;border:0;border-radius:18px;overflow:hidden;position:relative;background:#0001;break-inside:avoid}
-.wand img{width:100%;transition:transform 1s var(--weich)}
+.wand img{width:100%;height:auto;transition:transform 1s var(--weich)}
 .wand button:hover img{transform:scale(1.05)}
 .wand span{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 12px;background:linear-gradient(transparent,rgba(14,34,40,.85));color:#fff;text-align:left;font:italic 500 1.1rem/1.2 var(--serif)}
+@media (max-width:620px){.wand{columns:2;column-gap:10px}.wand button{margin-bottom:10px;border-radius:14px}.wand span{padding:22px 10px 8px;font-size:.98rem}}
 .wand span small{display:block;font:300 .78rem var(--sans);font-style:normal;opacity:.85}
 .leuchte{position:fixed;inset:0;z-index:90;background:rgba(12,8,24,.88);display:none;place-items:center;padding:20px}
 .leuchte[data-offen]{display:grid}

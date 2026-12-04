@@ -532,7 +532,7 @@
     const w = $('.wand', wd), f = $('.filter', wd);
     const kats = [['alle', 'Alle'], ['lomi', 'Lomi Lomi'], ['praxis', 'Praxis'], ['reisen', 'Reisen'], ['natur', 'Natur'], ['por', 'Verena']];
     f.innerHTML = kats.map((k, i) => `<button type="button" data-k="${k[0]}" aria-pressed="${i === 0}">${k[1]}</button>`).join('');
-    w.innerHTML = U.wand.map((m, i) => `<button type="button" data-i="${i}" data-cats="${m.cats}"><img src="${m.img}" alt="${m.alt}" loading="lazy" decoding="async"><span>${m.t}<small>${m.d}</small></span></button>`).join('');
+    w.innerHTML = U.wand.map((m, i) => `<button type="button" data-i="${i}" data-cats="${m.cats}"><img src="${m.img}" alt="${m.alt}"${m.w ? ` width="${m.w}" height="${m.h}"` : ''} loading="lazy" decoding="async"><span>${m.t}<small>${m.d}</small></span></button>`).join('');
     $$('button', f).forEach(b => b.addEventListener('click', () => { $$('button', f).forEach(x => x.setAttribute('aria-pressed', x === b)); const k = b.dataset.k; $$('button', w).forEach(x => x.hidden = !(k === 'alle' || x.dataset.cats.includes(k))); neuBauen(); }));
     const le = $('.leuchte');
     $$('button', w).forEach(b => b.addEventListener('click', () => { const m = U.wand[+b.dataset.i]; $('img', le).src = m.img; $('img', le).alt = m.alt; $('b', le).textContent = m.t; $('[data-l-text]', le).textContent = m.x; $('[data-l-datum]', le).textContent = m.d; const a = $('a', le); a.href = m.u; le.setAttribute('data-offen', ''); $('.zu', le).focus(); }));
