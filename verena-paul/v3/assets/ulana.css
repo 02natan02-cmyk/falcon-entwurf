@@ -19,7 +19,7 @@
   --weich:cubic-bezier(.16,1,.3,1);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{font-size:clamp(16px,calc(.55vw + 9px),23px);scroll-behavior:smooth;scroll-padding-top:calc(var(--kopf) + 16px);-webkit-text-size-adjust:100%}
+html{font-size:clamp(16px,calc(.62vw + 9px),25px);scroll-behavior:smooth;scroll-padding-top:calc(var(--kopf) + 16px);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--nacht);color:var(--tinte);font:300 1.08rem/1.66 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 img,video,svg{display:block;max-width:100%}
 img{height:auto}
@@ -129,6 +129,7 @@ html.ohne-intro .intro{display:none}
 /* ---------- Bühne (Startfilm) ---------- */
 .buehne,.seitenbuehne,.rad-buehne{--akzent:var(--gold2)}
 h1,h2,h3{hyphens:manual}
+.beh h3,.antwort h3{hyphens:auto}
 .buehne{position:relative;min-height:100svh;display:grid;align-items:end;padding:calc(var(--kopf) + 40px) var(--rand) clamp(40px,7vh,84px);color:#fbf3e4;overflow:hidden;background:var(--nacht)}
 .buehne-film{position:absolute;inset:0;z-index:0}
 .buehne-film video,.buehne-film img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}
@@ -176,7 +177,7 @@ h1,h2,h3{hyphens:manual}
 
 /* ---------- Goldene Fäden ---------- */
 .faeden{position:absolute;left:0;top:0;z-index:1;pointer-events:none;overflow:visible}
-@media (max-width:760px){.faeden{opacity:.7}.buehne-film::after{background:linear-gradient(180deg,rgba(14,34,40,.55) 0,rgba(14,34,40,.25) 25%,rgba(14,34,40,.7) 55%,rgba(14,34,40,.95) 100%)}.buehne .lead{color:#fff}}
+@media (max-width:760px){.faeden{opacity:.95}.faeden .f0{stroke-width:2.6}.faeden .glut{opacity:.35}.buehne-film::after{background:linear-gradient(180deg,rgba(14,34,40,.55) 0,rgba(14,34,40,.25) 25%,rgba(14,34,40,.7) 55%,rgba(14,34,40,.95) 100%)}.buehne .lead{color:#fff}}
 .faeden path{fill:none;stroke-linecap:round}
 .faeden .glut{stroke:url(#fadenGold);stroke-width:7;opacity:.22;filter:url(#fadenGlow)}
 .faeden .f0{stroke:url(#fadenGold);stroke-width:2.2}
@@ -503,7 +504,7 @@ h1,h2,h3{hyphens:manual}
 @media (max-width:760px){.baum-buehne{height:auto;width:100%}}
 .baum-bild{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);clip-path:inset(var(--wachs) 0 0 0);filter:saturate(1.05) contrast(1.03)}
 .baum-licht{position:absolute;left:8%;right:8%;top:var(--wachs);height:3px;transform:translateY(-50%);background:linear-gradient(90deg,transparent,rgba(247,220,150,.95),transparent);filter:blur(1px) drop-shadow(0 0 14px rgba(247,220,150,.95));opacity:var(--licht,1);pointer-events:none}
-.frucht{position:absolute;width:clamp(30px,3vw,46px);aspect-ratio:1;border-radius:50%;border:0;padding:0;transform:translate(-50%,-50%) scale(0);background:radial-gradient(circle at 35% 30%,#fffbe8,#f7d77f 38%,#c98f2a 75%,#8a5a14);box-shadow:0 0 0 2px rgba(255,248,225,.8),0 0 22px 6px rgba(247,220,150,.75);transition:transform .7s cubic-bezier(.34,1.56,.64,1),box-shadow .4s;cursor:pointer}
+.frucht{position:absolute;width:clamp(24px,3vw,46px);aspect-ratio:1;border-radius:50%;border:0;padding:0;transform:translate(-50%,-50%) scale(0);background:radial-gradient(circle at 35% 30%,#fffbe8,#f7d77f 38%,#c98f2a 75%,#8a5a14);box-shadow:0 0 0 2px rgba(255,248,225,.8),0 0 22px 6px rgba(247,220,150,.75);transition:transform .7s cubic-bezier(.34,1.56,.64,1),box-shadow .4s;cursor:pointer}
 .frucht.da{transform:translate(-50%,-50%) scale(1)}
 .frucht.da::before{content:"";position:absolute;inset:-10px;border-radius:50%;border:1px solid rgba(247,220,150,.6);animation:fruchtPuls 3s infinite}
 @keyframes fruchtPuls{0%{transform:scale(.8);opacity:.9}100%{transform:scale(1.6);opacity:0}}
@@ -523,11 +524,12 @@ h1,h2,h3{hyphens:manual}
 .feste-liste .naechstes small{color:var(--gold2)}
 .feste-liste p{margin:0;font-size:clamp(.98rem,1.1vw,1.12rem);color:var(--ton)}
 .termine{display:grid;gap:0;border-top:1px solid rgba(28,86,96,.2)}
-.termin{display:grid;grid-template-columns:170px minmax(0,1fr) auto;gap:24px;align-items:center;padding:28px 0;border-bottom:1px solid rgba(28,86,96,.2)}
-.termin .wann{font:italic 500 clamp(1.3rem,1.6vw,1.7rem) var(--serif);color:var(--akzent)}
+.termin{display:grid;grid-template-columns:clamp(110px,11vw,190px) minmax(0,1fr) auto;gap:clamp(18px,2.4vw,40px);align-items:center;padding:28px 0;border-bottom:1px solid rgba(28,86,96,.2)}
+.termin img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:22px;box-shadow:0 20px 40px -24px rgba(14,34,40,.5)}
+.termin .wann{display:block;font:italic 500 clamp(1.3rem,1.6vw,1.7rem) var(--serif);color:var(--akzent)}
 .termin h3{font-size:clamp(1.8rem,2.6vw,2.6rem)}
 .termin p{margin:4px 0 0;color:var(--leise)}
-@media (max-width:900px){.feste-liste{grid-template-columns:1fr 1fr}.termin{grid-template-columns:1fr}}
+@media (max-width:900px){.feste-liste{grid-template-columns:1fr 1fr}.termin{grid-template-columns:90px 1fr}.termin .knopf{grid-column:1/-1;justify-self:start}}
 @media (max-width:520px){.feste-liste{grid-template-columns:1fr}}
 
 /* Gutschein-Studio */
@@ -547,7 +549,7 @@ h1,h2,h3{hyphens:manual}
 @media (max-width:900px){.studio{grid-template-columns:1fr}.studio-vorschau{position:sticky;top:calc(var(--kopf) + 6px);z-index:5;order:-1;max-width:250px;margin:0 auto 8px}.studio-vorschau p{display:none}}
 
 /* Düfte */
-.oele{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.oele{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .oel{display:grid;justify-items:center;gap:10px;padding:18px 8px;border-radius:22px;border:1px solid rgba(28,86,96,.2);background:#fff9;text-align:center}
 .oel i{width:44px;height:66px;margin-top:14px;border-radius:14px 14px 12px 12px;background:radial-gradient(60% 40% at 30% 30%,rgba(255,220,160,.55),transparent 70%),linear-gradient(160deg,#a8661f,#5a2e0c 60%,#3a1c07);position:relative;box-shadow:0 10px 18px -10px #5a2e0c,inset 0 0 0 1px rgba(255,255,255,.18)}
 .oel i::before{content:"";position:absolute;left:11px;right:11px;top:-14px;height:16px;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,#fbf6ee,#d9cfc0);box-shadow:inset 0 -2px 0 rgba(0,0,0,.08)}
@@ -587,3 +589,26 @@ h1,h2,h3{hyphens:manual}
 ::view-transition-new(root){animation:.6s cubic-bezier(.16,1,.3,1) both seiteEin}
 @keyframes seiteAus{to{opacity:0;filter:blur(6px)}}
 @keyframes seiteEin{from{opacity:0;filter:blur(6px)}}
+
+/* bewegte Flächen */
+.flaeche-film{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.flaeche-film video{width:100%;height:100%;object-fit:cover;opacity:.32;filter:saturate(.7) sepia(.25) hue-rotate(-10deg)}
+.flaeche-film::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,34,40,.92) 0,rgba(14,34,40,.55) 55%,rgba(14,34,40,.85) 100%),linear-gradient(180deg,var(--nacht) 0,transparent 18%,transparent 82%,var(--nacht2) 100%)}
+.seitenbuehne .bild img,.rad-buehne .bild img,.buehne-film img{animation:kenBurns 26s ease-in-out infinite alternate}
+@keyframes kenBurns{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.12) translate3d(-1.5%,-1%,0)}}
+.gutschein-teaser .gk{animation:schweben 7s ease-in-out infinite}
+.gutschein-teaser .gk:hover{animation-play-state:paused}
+@keyframes schweben{0%,100%{translate:0 0;rotate:-2deg}50%{translate:0 -14px;rotate:1.5deg}}
+.stimme-gross{overflow:hidden}
+.stimme-zeichen{position:absolute;right:24px;top:-34px;font:italic 400 15rem/1 var(--serif);color:rgba(229,182,90,.22);pointer-events:none}
+.stimme-gross blockquote{position:relative;transition:opacity .5s,transform .6s var(--weich)}
+.stimme-gross.weg blockquote{opacity:0;transform:translateY(10px)}
+.stimme-takt{position:absolute;left:0;bottom:0;height:3px;width:100%;background:linear-gradient(90deg,var(--gold2),var(--gold));transform-origin:left;transform:scaleX(0)}
+.stimme-takt.laeuft{animation:takt 11s linear forwards}
+@keyframes takt{to{transform:scaleX(1)}}
+.liste-beh{position:relative}
+.vorschau-bild{position:fixed;left:0;top:0;z-index:30;width:min(340px,26vw);aspect-ratio:4/5;border-radius:24px;overflow:hidden;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.85) rotate(-4deg);transition:opacity .35s,transform .5s var(--weich);box-shadow:0 30px 60px -20px rgba(14,34,40,.6),0 0 0 1px rgba(229,182,90,.6)}
+.vorschau-bild img{width:100%;height:100%;object-fit:cover}
+.liste-beh.zeigt .vorschau-bild{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(2deg)}
+@media (hover:none),(max-width:900px){.vorschau-bild{display:none}}
+@media (prefers-reduced-motion:reduce){.seitenbuehne .bild img,.rad-buehne .bild img,.gutschein-teaser .gk{animation:none}}

@@ -390,8 +390,16 @@
     const gross = $('.stimme-gross', st), wahl = $('.stimmen-wahl', st);
     wahl.innerHTML = U.stimmen.map((s, i) => `<button type="button" aria-pressed="${i === 0}"><span class="ini" aria-hidden="true">${s.n[0]}</span><span><b>${s.n}</b><small>${s.z}</small></span></button>`).join('');
     const zeig = i => { const s = U.stimmen[i]; $('blockquote', gross).textContent = '„' + s.t + '“'; $('figcaption', gross).innerHTML = `${s.n}<small>${s.z}</small>`; $$('button', wahl).forEach((b, j) => b.setAttribute('aria-pressed', i === j)); };
-    $$('button', wahl).forEach((b, i) => b.addEventListener('click', () => zeig(i)));
+    let akt = 0, uhr;
+    const takt = $('.stimme-takt', st);
+    const weiter = () => { akt = (akt + 1) % U.stimmen.length; wechsel(akt); };
+    const wechsel = i => { gross.classList.add('weg'); setTimeout(() => { zeig(i); gross.classList.remove('weg'); }, 350); starte(); };
+    const starte = () => { clearTimeout(uhr); if (still) return; takt.classList.remove('laeuft'); void takt.offsetWidth; takt.classList.add('laeuft'); uhr = setTimeout(weiter, 11000); };
+    $$('button', wahl).forEach((b, i) => b.addEventListener('click', () => { akt = i; wechsel(i); }));
+    gross.addEventListener('pointerenter', () => { clearTimeout(uhr); takt.style.animationPlayState = 'paused'; });
+    gross.addEventListener('pointerleave', () => { takt.style.animationPlayState = ''; uhr = setTimeout(weiter, 5000); });
     zeig(0);
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => { if (es[0].isIntersecting) starte(); else clearTimeout(uhr); }, { threshold: .4 }).observe(gross);
   }
 
   /* ---------- Gutscheinkarte: Glanz folgt der Hand ---------- */
@@ -552,6 +560,19 @@
       tonK.forEach(x => { x.setAttribute('aria-pressed', an); if (x.hasAttribute('aria-label')) x.setAttribute('aria-label', an ? 'Musik ausschalten' : 'Musik anschalten'); });
     }));
   }
+
+  /* Behandlungsliste: Bild folgt der Maus */
+  $$('[data-vorschau]').forEach(l => {
+    const box = $('.vorschau-bild', l), im = $('img', box);
+    if (!box || still) return;
+    let x = 0, y = 0, tx = 0, ty = 0, lauf2 = false;
+    const tick = () => { x += (tx - x) * .18; y += (ty - y) * .18; box.style.left = x + 'px'; box.style.top = y + 'px'; if (l.classList.contains('zeigt')) requestAnimationFrame(tick); else lauf2 = false; };
+    $$('.beh', l).forEach(b => {
+      b.addEventListener('pointerenter', e => { im.src = $('img', b).src; tx = x = e.clientX + 190; ty = y = e.clientY; l.classList.add('zeigt'); if (!lauf2) { lauf2 = true; requestAnimationFrame(tick); } });
+      b.addEventListener('pointermove', e => { tx = e.clientX + 190; ty = e.clientY; });
+      b.addEventListener('pointerleave', () => l.classList.remove('zeigt'));
+    });
+  });
 
   /* Jahr im Fuß */
   $$('[data-jahr]').forEach(e => e.textContent = new Date().getFullYear());
