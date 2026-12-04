@@ -111,7 +111,7 @@
     });
     const fe = $('[data-faden-ende]');
     if (fe) { const r = fe.getBoundingClientRect(); pkt.push({ x: schmal() ? 12 : r.left + r.width / 2, y: r.top + scrollY - mTop + r.height / 2, k: false }); }
-    else pkt.push({ x: W / 2, y: H - 10, k: false });
+    else pkt.push({ x: schmal() ? 12 : W / 2, y: H - 10, k: false });
     pkt.sort((a, b) => a.y - b.y);
     let d = `M${pkt[0].x.toFixed(1)} ${pkt[0].y.toFixed(1)}`;
     for (let i = 1; i < pkt.length; i++) {
