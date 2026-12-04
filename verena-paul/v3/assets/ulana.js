@@ -174,9 +174,9 @@
     const bewegt = zeichnen(false);
     if (!still && ctx) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, innerWidth, innerHeight);
-      if (kopfPunkt && kopfPunkt.y > -20 && kopfPunkt.y < innerHeight + 20) { const n = bewegt ? 2 : (Math.random() < .2 ? 1 : 0); for (let i = 0; i < n; i++) funke(kopfPunkt.x, kopfPunkt.y, 1, 1); }
+      if (kopfPunkt && kopfPunkt.y > -20 && kopfPunkt.y < innerHeight + 20) { const n = schmal() ? (bewegt ? 1 : 0) : (bewegt ? 2 : (Math.random() < .2 ? 1 : 0)); for (let i = 0; i < n; i++) funke(kopfPunkt.x, kopfPunkt.y, 1, 1); }
       // Glitzern entlang des gezeichneten Fadens
-      if (F.pts.length && Math.random() < .22) {
+      if (F.pts.length && Math.random() < (schmal() ? .1 : .22)) {
         const mTop = main.getBoundingClientRect().top + scrollY;
         const maxI = Math.round(letzteL / 10);
         const p = F.pts[Math.floor(Math.random() * Math.max(1, maxI))];
@@ -218,15 +218,21 @@
       $$('[data-r="vorhang"]').forEach(el => {
         gsap.fromTo(el, { clipPath: 'inset(18% 10% 18% 10% round 28px)', scale: 1.04 }, { clipPath: 'inset(0% 0% 0% 0% round 28px)', scale: 1, duration: 1.6, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 85%', once: true } });
       });
+      $$('.symbol svg path, .welle svg path, .feste-liste svg path').forEach(p => {
+        const l = p.getTotalLength ? p.getTotalLength() : 0; if (!l) return;
+        gsap.fromTo(p, { strokeDasharray: l, strokeDashoffset: l }, { strokeDashoffset: 0, duration: 2.2, ease: 'power2.out', scrollTrigger: { trigger: p.closest('div,article') || p, start: 'top 88%', once: true } });
+      });
       $$('[data-r="schweben"]').forEach(el => {
         gsap.to(el, { yPercent: -10, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: 1 } });
       });
       const b = $('.buehne');
       if (b) {
         const tl = gsap.timeline({ delay: .15 });
+        const h1 = $('.buehne h1');
+        if (h1 && !h1.dataset.w) { h1.dataset.w = 1; h1.innerHTML = h1.innerHTML.replace(/(<em>)?([^<\s]+)(<\/em>)?/g, (m, a, w, e) => (a || '') + '<span class="wort-auf" style="display:inline-block">' + w + '</span>' + (e || '')); }
         tl.from('.buehne-marke img', { scale: .82, opacity: 0, duration: 1.8, ease: 'expo.out' })
           .from('.buehne-marke b, .buehne-marke i', { y: 16, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .12 }, '-=1.3')
-          .from('.buehne h1', { y: 40, opacity: 0, filter: 'blur(10px)', duration: 1.4, ease: 'expo.out' }, '-=1.1')
+          .from('.buehne h1 .wort-auf', { y: 60, opacity: 0, rotate: 4, filter: 'blur(12px)', duration: 1.4, ease: 'expo.out', stagger: .12 }, '-=1.2')
           .from('.buehne .lead, .buehne .leitsatz, .buehne .wege, .buehne .aktuell', { y: 20, opacity: 0, duration: 1, ease: 'expo.out', stagger: .1 }, '-=.9');
         gsap.to('.buehne-film', { yPercent: 12, ease: 'none', scrollTrigger: { trigger: b, start: 'top top', end: 'bottom top', scrub: true } });
       }
@@ -289,6 +295,10 @@
     $('[data-weben]')?.addEventListener('click', weben);
     $('[data-alle]')?.addEventListener('click', () => { const t = setInterval(() => { weben(); if (n >= 8) clearInterval(t); }, 260); });
     sv.addEventListener('click', weben);
+    if ('IntersectionObserver' in window && !still) {
+      const io2 = new IntersectionObserver(es => { if (es[0].isIntersecting && n === 0) { io2.disconnect(); setTimeout(() => { if (n === 0) { const t = setInterval(() => { weben(); if (n >= 8) clearInterval(t); }, 520); } }, 1400); } }, { threshold: .55 });
+      io2.observe(wr);
+    }
   }
 
   /* ---------- Jahresrad, Mond, nächstes Fest ---------- */
@@ -429,7 +439,8 @@
       $('[data-gk-von]', karte).textContent = von ? 'von ' + von : '';
       $('[data-zeichen]', gs).textContent = w.length + '/120';
       const vs = $('[name=versand]:checked', gs).value;
-      const txt = `Aloha Verena, ich möchte einen Gutschein anfragen:\nAnlass: ${a.n}\nBetrag: ${b} €\nMotiv: ${m.n}\nFür: ${fuer || '–'}\nVon: ${von || '–'}\nWorte: ${w || '–'}\nVersand: ${vs}`;
+      const qu = $('[name=quelle]:checked', gs)?.value;
+      const txt = `Aloha Verena, ich möchte einen Gutschein anfragen:\nAnlass: ${a.n}\nBetrag: ${b} €\nMotiv: ${m.n}\nFür: ${fuer || '–'}\nVon: ${von || '–'}\nWorte: ${w || '–'}\nVersand: ${vs}${qu ? '\nAufmerksam geworden über: ' + qu : ''}`;
       const wa = $('[data-gs-wa]', gs); wa.href = waLink(txt); wa.target = '_blank'; wa.rel = 'noopener';
       $('[name=_gutschein]', gs).value = txt;
     };
@@ -450,7 +461,7 @@
       const zeit = $$('[name=zeit]:checked', af).map(x => x.value).join(', ');
       const name = $('[name=name]', af).value.trim();
       const msg = $('[name=nachricht]', af).value.trim();
-      const t = `Aloha Verena,${name ? ' ich bin ' + name + '.' : ''}\nIch interessiere mich für: ${beh}${ort ? '\nOrt: ' + ort : ''}${zeit ? '\nAm liebsten: ' + zeit : ''}${msg ? '\n' + msg : ''}`;
+      const t = `Aloha Verena,${name ? ' ich bin ' + name + '.' : ''}\nIch interessiere mich für: ${beh}${ort ? '\nOrt: ' + ort : ''}${zeit ? '\nAm liebsten: ' + zeit : ''}${msg ? '\n' + msg : ''}${$('[name=quelle]:checked', af) ? '\nAufmerksam geworden über: ' + $('[name=quelle]:checked', af).value : ''}`;
       const wa = $('[data-af-wa]', af); wa.href = waLink(t); wa.target = '_blank'; wa.rel = 'noopener';
     };
     af.addEventListener('input', upd); af.addEventListener('change', upd); upd();
