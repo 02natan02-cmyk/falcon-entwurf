@@ -222,6 +222,7 @@
         const l = p.getTotalLength ? p.getTotalLength() : 0; if (!l) return;
         gsap.fromTo(p, { strokeDasharray: l, strokeDashoffset: l }, { strokeDashoffset: 0, duration: 2.2, ease: 'power2.out', scrollTrigger: { trigger: p.closest('div,article') || p, start: 'top 88%', once: true } });
       });
+      $$('.gaben').forEach(g => gsap.from($$('.gabe', g), { y: 50, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .1, clearProps: 'transform,opacity', scrollTrigger: { trigger: g, start: 'top 82%', once: true }, onComplete: () => $$('.gabe', g).forEach(x => x.classList.add('da')) }));
       $$('[data-r="schweben"]').forEach(el => {
         gsap.to(el, { yPercent: -10, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: 1 } });
       });
