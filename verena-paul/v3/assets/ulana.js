@@ -1,3 +1,5 @@
+/* PayPal für Gutscheine: Sobald Verena ihr PayPal-Geschäftskonto hat, hier ihren paypal.me-Namen eintragen (z. B. 'UlanaOase'). Leer = Knopf bleibt versteckt. */
+const GUTSCHEIN_PAYPAL = '';
 /* Ulana Oase – by Verena Paul · Fassung 3 · gemeinsame Logik aller Seiten */
 (() => {
   'use strict';
@@ -453,6 +455,8 @@
       const txt = `Aloha Verena, ich möchte einen Gutschein anfragen:\nAnlass: ${a.n}\nBetrag: ${b} €\nMotiv: ${m.n}\nFür: ${fuer || '–'}\nVon: ${von || '–'}\nWorte: ${w || '–'}\nVersand: ${vs}${qu ? '\nAufmerksam geworden über: ' + qu : ''}`;
       const wa = $('[data-gs-wa]', gs); wa.href = waLink(txt); wa.target = '_blank'; wa.rel = 'noopener';
       $('[name=_gutschein]', gs).value = txt;
+      const pp = $('[data-gs-paypal]', gs);
+      if (pp && GUTSCHEIN_PAYPAL) { pp.hidden = false; pp.href = `https://www.paypal.me/${GUTSCHEIN_PAYPAL}/${b}EUR`; pp.target = '_blank'; pp.rel = 'noopener'; }
     };
     gs.addEventListener('input', upd); gs.addEventListener('change', upd);
     $$('[data-schritt]', gs).forEach(b => b.addEventListener('click', () => { betrag.value = Math.max(10, Math.min(500, (+betrag.value || 50) + +b.dataset.schritt)); upd(); }));
