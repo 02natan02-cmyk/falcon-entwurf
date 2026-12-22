@@ -203,6 +203,7 @@ form{display:grid;gap:18px}.hk{display:grid;grid-template-columns:26px 1fr;gap:1
 .zettel .tag-h{font-size:clamp(27px,2.4vw,40px);line-height:1.15}
 .zettel h2,.zettel h3{text-shadow:none}
 .start .lage{background:rgba(3,36,42,.62);border-radius:14px;padding:.5em 1.1em .55em 44px}.start .lage::before{left:16px;top:.95em}
+@media(min-width:761px) and (max-width:1099px){.rad-t{position:relative;right:auto;top:auto;width:auto;padding:14px var(--rand) 34px}.rad-t h2{font-size:52px}.rad-b .schleier{background:linear-gradient(transparent 82%,var(--nacht))}}
 
 /* ===== Unterseiten ===== */
 .buehne{min-height:94svh;display:grid;align-content:end;padding:calc(var(--kopf) + 60px) var(--rand) clamp(110px,13vw,190px);color:#fff}.buehne .schleier{background:linear-gradient(90deg,rgba(4,30,36,.88),rgba(4,30,36,.58) 42%,transparent 72%),linear-gradient(rgba(4,30,36,.5),transparent 24%)}.buehne-t{max-width:min(56vw,900px)}.buehne h1{font-size:clamp(46px,6.8vw,118px);line-height:.98}.buehne .welle-s{margin:.55em 0 .6em}.buehne .gross{max-width:27em;margin-bottom:1.1em}.buehne .mal{top:calc(var(--kopf) + 26px);width:min(24vw,420px);height:min(11vw,14vh)}
@@ -273,4 +274,6 @@ fieldset{border:0;padding:0;margin:0 0 30px}legend{font:400 clamp(26px,2.100vw,3
 .dunkel .zitat-h{text-shadow:0 1px 3px rgba(3,28,34,.85),0 2px 26px rgba(3,34,40,.9)}
 @media(max-width:400px){.kopf{gap:6px;padding:0 10px 0 14px}.marke{gap:8px}.marke img{width:46px}.marke b{font-size:21px}.marke i{font-size:14px}.kopf-r{gap:0}.kopf-r .rund{width:44px}h1,.welle h3{font-size:min(46px,11.6vw)!important}#vertrag h2{font-size:min(40px,10vw)!important}}
 @media(max-width:345px){.marke span{display:none}.gaben{grid-template-columns:1fr!important}}
+@media(max-width:1099px){.momente-k{display:block}.momente-k .filter{margin-top:26px}}
+@media(max-height:480px) and (min-width:560px){.dock{inset:auto 12px 12px auto!important;grid-template-columns:repeat(4,auto)!important}.dock a{min-height:46px!important;padding:0 14px!important}.dock a:not(.dock-t) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 
